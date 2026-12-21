@@ -44,3 +44,6 @@
 .product-image .size-preview{background:#fff}
 @media(max-width:700px){.product-image .size-preview{display:none}.site-top .announcement{font-size:8px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.motion-ready .reveal{opacity:1;transform:none;clip-path:none;transition:none}.product-card .product-image{transition:none}}
+
+.product-image .tag{transition:opacity .24s ease}
+.product-image.has-preview:hover .tag,.product-image.has-preview:focus-visible .tag{opacity:0}
