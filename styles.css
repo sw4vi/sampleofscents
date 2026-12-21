@@ -68,7 +68,7 @@
 .hero-visual{padding:45px clamp(30px,5vw,92px) 45px clamp(30px,4vw,78px);background:#e7ece5}
 .hero-frame{height:100%;min-height:530px;border-radius:18px;background:#fff;box-shadow:0 20px 45px #26352b12}
 .hero-frame img{height:100%;object-fit:contain;mix-blend-mode:normal}
-.hero-frame::after{content:"";position:absolute;right:0;bottom:0;width:8%;height:9%;background:#fff}
+.hero-frame::after{content:"";position:absolute;right:0;bottom:8%;width:11%;height:13%;background:#fff}
 .hero-visual-label{z-index:1;bottom:24px;left:26px;font-size:11px;letter-spacing:.12em}
 .section-wrap{padding-block:110px}
 .section-heading h2,.editorial h2,.discovery h2{font-size:clamp(45px,4.2vw,72px)}
