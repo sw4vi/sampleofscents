@@ -6,10 +6,12 @@
   <meta name="theme-color" content="#f8f7f3">
   <meta name="description" content="Explore a curated collection of fragrance samples. Find your next scent, one spray at a time.">
   <title>Sample of Scents — Discover your next scent</title>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="script.js?v=8" defer></script>
+  <script>try{if(!sessionStorage.getItem('sos-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending')}catch{}</script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="script.js?v=9" defer></script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-label="Sample of Scents introduction" hidden><img id="introLogo" alt="" width="1200" height="400"><button class="intro-skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">↗</span></button></div>
   <div class="site-top"><div class="announcement">A little scent goes a long way <span aria-hidden="true">✦</span> Find your next favourite</div>
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Sample of Scents home"><img src="Graphics/MainLogo.png" alt="Sample of Scents"></a>

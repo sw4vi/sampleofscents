@@ -124,3 +124,15 @@
 .discovery-statement span{font:600 clamp(40px,4.2vw,76px)/1.12 Manrope,Arial,sans-serif;letter-spacing:-.07em}
 .discovery-statement em{font-family:Georgia,serif;font-weight:400;color:#c4dcc6}
 @media(max-width:700px){.hero-copy{padding-top:78px}.hero .dark-link{font-size:17px;min-width:min(100%,320px)}.hero-frame{height:auto;min-height:0;aspect-ratio:1/1}.discovery-statement{min-height:300px}.discovery-statement span{font-size:clamp(40px,9vw,64px)}}
+
+/* One-play brand introduction */
+html.intro-pending,html.intro-pending body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#050605;color:#fff;opacity:1;transition:opacity .75s ease,visibility .75s ease}
+.intro[hidden]{display:none}
+.intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro img{width:min(88vw,900px);height:auto;max-height:72vh;object-fit:contain}
+.intro-skip{position:absolute;right:clamp(20px,4vw,65px);bottom:clamp(24px,5vh,55px);border:0;border-bottom:1px solid #aab2aa;background:none;color:#e5e9e5;padding:10px 0;font-size:13px;font-weight:600;letter-spacing:.04em}
+.intro-skip span{margin-left:20px;font-size:17px}
+.intro-pending .site-top,.intro-pending main,.intro-pending .footer{opacity:0;transform:translateY(16px)}
+.site-top,main,.footer{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.intro{display:none!important}.site-top,main,.footer{transition:none}}

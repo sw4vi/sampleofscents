@@ -1,4 +1,29 @@
 // Catalogue prices supplied by the store owner. Checkout requires a separate integration.
+const intro = document.getElementById('intro');
+if (document.documentElement.classList.contains('intro-pending')) {
+  const logo = document.getElementById('introLogo');
+  const skip = document.getElementById('introSkip');
+  let finished = false;
+  let endTimer;
+  let loadTimer;
+  const finishIntro = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(endTimer);
+    clearTimeout(loadTimer);
+    try { sessionStorage.setItem('sos-intro-seen', '1'); } catch {}
+    document.documentElement.classList.remove('intro-pending');
+    intro.classList.add('is-leaving');
+    intro.addEventListener('transitionend', () => { intro.hidden = true; }, { once: true });
+    setTimeout(() => { intro.hidden = true; }, 850);
+  };
+  intro.hidden = false;
+  skip.addEventListener('click', finishIntro);
+  logo.addEventListener('load', () => { if (!finished) { clearTimeout(loadTimer); endTimer = setTimeout(finishIntro, 4440); } }, { once: true });
+  logo.addEventListener('error', finishIntro, { once: true });
+  loadTimer = setTimeout(finishIntro, 10000);
+  logo.src = 'Graphics/LogoWhiteAnimated.webp';
+}
 const products = [
   { id: 'gissah-imperial-valley', brand: 'Gissah', name: 'Imperial Valley', image: 'Gissah-Imperial-Valley.webp', family: 'fresh', notes: 'Fragrance sample', description: 'Discover Imperial Valley in a sample size that suits you.', prices: { 2: 3.50, 5: 7, 10: 12, 15: 17 }, label: 'New in' },
   { id: 'bleu-chanel', brand: 'Chanel', name: 'Bleu de Chanel EDP', image: 'Bleu-de-Chanel-Eau-de-Parfum.webp', family: 'fresh', notes: 'Fragrance sample', description: 'Explore Bleu de Chanel Eau de Parfum in your chosen sample size.', prices: { 2: 6, 5: 10, 10: 16, 15: 22 }, label: 'Bestseller' },
