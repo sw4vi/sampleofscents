@@ -287,3 +287,16 @@ html.intro-pending,html.intro-pending body{overflow:hidden}
 .dialog-grid>img.image-arrived{animation:none!important}
 @media(max-width:700px){.trash-zone{right:22px;bottom:188px;transform:scale(.85);transform-origin:bottom right}}
 @media(prefers-reduced-motion:reduce){.trash-zone.receiving .trash-lid,.trash-zone.caught .trash-can{animation:none;transition:none}}
+
+/* Product chooser: keep compositor work small on every size change. */
+.product-dialog[open]{animation:dialog-fast-in .26s ease-out both;clip-path:none}
+@keyframes dialog-fast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.product-dialog::backdrop{background:#172019b5;backdrop-filter:none;animation:none}
+body.product-open .announcement-track,body.product-open .site-top .announcement::after{animation-play-state:paused}
+body.product-open .hero-visual::before,body.product-open .hero-frame img{animation-play-state:paused}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:320px}
+.size-option{padding:12px 0;min-width:0;white-space:nowrap}
+.size-indicator{width:calc((100% - 18px)/4);transform:translateX(calc(var(--size-index,0) * (100% + 6px)));transition:transform .26s ease-out}
+.dialog-price.price-change{animation:none}
+.dialog-grid>img{transition:none}
+@media(prefers-reduced-motion:reduce){.product-dialog[open],.size-indicator{animation:none;transition:none}}
