@@ -1,0 +1,9 @@
+.account-page{min-height:calc(100vh - 240px);padding:clamp(70px,9vw,140px) clamp(24px,9vw,150px);display:grid;grid-template-columns:1fr minmax(320px,440px);gap:8vw;align-items:center}
+.account-intro h1{font-size:clamp(54px,6vw,90px);margin:28px 0}
+.account-intro p{color:var(--muted);font-size:19px;line-height:1.5}
+.account-panel{background:#edf0e9;border:1px solid #dbe2d7;border-radius:20px;padding:clamp(30px,4vw,52px)}
+.account-panel h2{font-size:clamp(30px,3vw,43px);margin:0 0 22px}
+.account-panel p{font-size:16px;line-height:1.7;color:var(--muted);margin-bottom:32px}
+.account-return{display:inline-flex;justify-content:space-between;align-items:center;gap:30px;padding:17px 22px;background:#2e3b30;color:#fff;border-radius:9px;font-size:15px;font-weight:700}
+.account-return:hover{background:#526b54}
+@media(max-width:780px){.account-page{grid-template-columns:1fr;gap:35px;padding:70px 24px 90px}.account-intro h1{font-size:clamp(53px,10vw,75px)}}
