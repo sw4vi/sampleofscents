@@ -11,7 +11,6 @@ if (document.documentElement.classList.contains('intro-pending')) {
     finished = true;
     clearTimeout(endTimer);
     clearTimeout(loadTimer);
-    try { sessionStorage.setItem('sos-intro-seen', '1'); } catch {}
     document.documentElement.classList.remove('intro-pending');
     intro.classList.add('is-leaving');
     intro.addEventListener('transitionend', () => { intro.hidden = true; }, { once: true });
@@ -19,7 +18,7 @@ if (document.documentElement.classList.contains('intro-pending')) {
   };
   intro.hidden = false;
   skip.addEventListener('click', finishIntro);
-  logo.addEventListener('load', () => { if (!finished) { clearTimeout(loadTimer); endTimer = setTimeout(finishIntro, 4440); } }, { once: true });
+  logo.addEventListener('load', () => { if (!finished) { clearTimeout(loadTimer); endTimer = setTimeout(finishIntro, 3800); } }, { once: true });
   logo.addEventListener('error', finishIntro, { once: true });
   loadTimer = setTimeout(finishIntro, 10000);
   logo.src = 'Graphics/LogoWhiteAnimated.webp';
@@ -37,6 +36,7 @@ const products = [
 const $ = selector => document.querySelector(selector);
 const money = value => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(value);
 const image = product => `ProductImages/${product.image}`;
+const sampleImage = size => `ProductImages/IndividualBottles/${size}ml.png`;
 const grid = $('#productGrid');
 const cartKey = 'sample-of-scents-cart';
 let cart;
@@ -87,7 +87,7 @@ function openDrawer() { $('#overlay').hidden = false; $('#drawer').classList.add
 function closeDrawer() { $('#overlay').hidden = true; $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; $('#bagToggle').focus(); }
 function openProduct(id) {
   const p = products.find(p => p.id === id); if (!p) return;
-  $('#dialogContent').innerHTML = `<div class="dialog-grid"><img src="${image(p)}" alt="${p.brand} ${p.name} fragrance bottle"><div class="dialog-details"><span class="eyebrow">${p.brand.toUpperCase()}</span><h2>${p.name}</h2><p>${p.description}</p><p class="notes">${p.notes}</p><span class="size-label">${p.prices ? 'CHOOSE YOUR SIZE' : 'ALL SIZES'}</span><div class="sizes" role="group" aria-label="Sample size">${[2,5,10,15].map((size,i) => `<button class="size-option ${i===0?'active':''}" data-size="${size}" aria-pressed="${i===0}" ${p.prices ? '' : 'disabled'}>${size}ml</button>`).join('')}</div><span class="dialog-price" id="dialogPrice">${p.prices ? money(p.prices[2]) : 'Coming soon'}</span>${p.prices ? '<button class="dark-link" id="addToBag">Add to bag <span aria-hidden="true">↗</span></button>' : ''}<small>Samples are supplied in separate atomisers; the retail bottle pictured is for identification.</small></div></div>`;
+  $('#dialogContent').innerHTML = `<div class="dialog-grid"><img id="dialogBottle" src="${p.prices ? sampleImage(2) : image(p)}" alt="${p.prices ? '2ml Sample of Scents atomiser' : `${p.brand} ${p.name} fragrance bottle`}"><div class="dialog-details"><span class="eyebrow">${p.brand.toUpperCase()}</span><h2>${p.name}</h2><p>${p.description}</p><p class="notes">${p.notes}</p><span class="size-label">${p.prices ? 'CHOOSE YOUR SIZE' : 'ALL SIZES'}</span><div class="sizes" role="group" aria-label="Sample size">${[2,5,10,15].map((size,i) => `<button class="size-option ${i===0?'active':''}" data-size="${size}" aria-pressed="${i===0}" ${p.prices ? '' : 'disabled'}>${size}ml</button>`).join('')}</div><span class="dialog-price" id="dialogPrice">${p.prices ? money(p.prices[2]) : 'Coming soon'}</span>${p.prices ? '<button class="dark-link" id="addToBag">Add to bag <span aria-hidden="true">↗</span></button>' : ''}<small>${p.prices ? 'Your fragrance is supplied in the sample atomiser shown.' : 'Samples will be supplied in separate atomisers; the retail bottle pictured is for identification.'}</small></div></div>`;
   $('#productDialog').showModal(); $('#productDialog').dataset.product = id;
 }
 $('#productGrid').addEventListener('click', e => { const button = e.target.closest('[data-open]'); if (button) openProduct(button.dataset.open); });
@@ -96,7 +96,7 @@ $('#searchInput').addEventListener('input', renderProducts);
 $('#searchToggle').addEventListener('click', () => { $('#shop').scrollIntoView({ behavior: 'smooth' }); $('#searchInput').focus({ preventScroll: true }); });
 $('#productDialog').addEventListener('click', e => {
   if (e.target === $('#productDialog')) $('#productDialog').close();
-  const button = e.target.closest('[data-size]'); if (button) { document.querySelectorAll('.size-option').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', b === button); }); $('#dialogPrice').textContent = money(products.find(p => p.id === $('#productDialog').dataset.product).prices[button.dataset.size]); }
+  const button = e.target.closest('[data-size]'); if (button && !button.disabled) { document.querySelectorAll('.size-option').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', b === button); }); $('#dialogPrice').textContent = money(products.find(p => p.id === $('#productDialog').dataset.product).prices[button.dataset.size]); $('#dialogBottle').src = sampleImage(button.dataset.size); $('#dialogBottle').alt = `${button.dataset.size}ml Sample of Scents atomiser`; }
   if (e.target.closest('#addToBag')) { const id = $('#productDialog').dataset.product; const size = Number($('.size-option.active').dataset.size); const p = products.find(p => p.id === id); if (!p?.prices?.[size]) return; const existing = cart.find(item => item.id === id && item.size === size); if (existing) existing.quantity++; else cart.push({ id, size, quantity: 1 }); saveCart(); $('#productDialog').close(); openDrawer(); }
 });
 $('#closeDialog').addEventListener('click', () => $('#productDialog').close());
