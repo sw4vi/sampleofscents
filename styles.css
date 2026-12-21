@@ -14,7 +14,7 @@
 .product-image{border-radius:9px;background:#f7f7f7}
 .product-image .bottle-image,.product-image .size-preview{transition:opacity .34s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 .product-image .size-preview{position:absolute;inset:0;opacity:0;object-fit:contain;transform:translateY(12px);mix-blend-mode:multiply}
-.product-image:hover .bottle-image,.product-image:focus-visible .bottle-image{opacity:0;transform:scale(.96)}
+.product-image.has-preview:hover .bottle-image,.product-image.has-preview:focus-visible .bottle-image{opacity:0;transform:scale(.96)}
 .product-image:hover .size-preview,.product-image:focus-visible .size-preview{opacity:1;transform:translateY(0)}
 .product-image .tag{z-index:2;background:#fff;color:#202520;border-radius:2px}
 .image-action{position:absolute;z-index:2;bottom:12px;left:12px;right:12px;background:#fff;border-radius:22px;padding:11px 8px;text-align:center;color:#273228;font-size:11px;font-weight:700;opacity:0;transform:translateY(9px);transition:opacity .28s,transform .28s}
