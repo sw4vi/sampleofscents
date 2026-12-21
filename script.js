@@ -31,6 +31,8 @@ const products = [
   { id: 'hawas-black', brand: 'Rasasi', name: 'Hawas Black', image: 'Rasasi-Hawas-Black.webp', family: 'bold', notes: 'Fragrance sample', description: 'Explore Hawas Black in your chosen sample size.', prices: { 2: 2.50, 5: 5, 10: 9, 15: 13 } },
   { id: 'bad-boy', brand: 'Carolina Herrera', name: 'Bad Boy Elixir', image: 'Carolina-Herrera-Bad-Boy.webp', family: 'warm', notes: 'Fragrance sample', description: 'Try Bad Boy Elixir in a small format.', prices: { 2: 3, 5: 6, 10: 11, 15: 16 } },
   { id: 'osmia-ambers', brand: 'Osma', name: 'Amber S', image: 'OSMIA-Ambers.webp', family: 'warm', notes: 'Fragrance sample', description: 'Explore Amber S in your chosen sample size.', prices: { 2: 3, 5: 6, 10: 11, 15: 16 } },
+  { id: 'hawas-for-her-rouge', brand: 'Rasasi', name: 'Hawas For Her Rouge', image: 'Rasasi-Hawas-For-Her-Rouge.webp', family: 'warm', notes: 'Fragrance sample', description: 'Try Hawas For Her Rouge in the sample size that suits you.', prices: { 2: 2, 5: 5, 10: 9.50, 15: 15 }, label: 'New in' },
+  { id: 'al-majed-oud-mistral', brand: 'Al Majed Oud', name: 'Mistral', image: 'Al-Majed-Oud-Mistral.webp', family: 'fresh', notes: 'Fragrance sample', description: 'Explore Mistral Eau de Toilette in a sample atomiser.', prices: { 2: 3.50, 5: 6.50, 10: 12, 15: 19 }, label: 'New in' },
   { id: 'hawas-ice', brand: 'Rasasi', name: 'Hawas Ice', image: 'Rasasi-Hawas-Ice.webp', family: 'fresh', notes: 'Coming soon', description: 'Hawas Ice is coming soon.', prices: null, label: 'Coming soon' }
 ];
 const $ = selector => document.querySelector(selector);
