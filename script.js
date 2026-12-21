@@ -50,7 +50,9 @@ function showSampleImage(size) {
   if (!source || !target) return;
   const reveal = () => {
     if (request !== sampleRequest || !$('#productDialog').open) return;
+    target.classList.remove('image-arrived');
     target.src = source.src;
+    requestAnimationFrame(() => requestAnimationFrame(() => target.classList.add('image-arrived')));
     target.alt = `${size}ml Sample of Scents atomiser`;
   };
   if (source.complete && source.naturalWidth) reveal();
@@ -67,7 +69,7 @@ let motionObserver;
 function renderProducts() {
   const query = $('#searchInput').value.trim().toLowerCase();
   const visible = products.filter(p => (filter === 'all' || p.family === filter) && `${p.brand} ${p.name} ${p.notes}`.toLowerCase().includes(query));
-  grid.innerHTML = visible.map((p,i) => `<article class="product-card" style="--stagger:${i % 4 * 100}ms"><button class="product-image ${p.prices ? 'has-preview' : ''}" data-open="${p.id}" aria-label="View ${p.brand} ${p.name}"><img class="bottle-image" src="${image(p)}" alt="${p.brand} ${p.name} fragrance bottle" loading="lazy">${p.prices ? '<img class="size-preview" src="Graphics/FragranceSizes.webp" alt="Sample sizes: 2ml, 5ml, 10ml, 15ml" loading="lazy">' : ''}${p.label ? `<span class="tag">${p.label}</span>` : ''}</button><div class="product-info"><div><p class="product-brand">${p.brand}</p><h3 class="product-name">${p.name}</h3></div><span class="product-price">${p.prices ? `From ${money(p.prices[2])}` : 'Coming soon'}</span></div><button class="quick-add" data-open="${p.id}">${p.prices ? 'Choose a size' : 'View fragrance'}</button></article>`).join('');
+  grid.innerHTML = visible.map((p,i) => `<article class="product-card" style="--stagger:${i % 4 * 115}ms"><button class="product-image ${p.prices ? 'has-preview' : ''}" data-open="${p.id}" aria-label="View ${p.brand} ${p.name}"><img class="bottle-image" src="${image(p)}" alt="${p.brand} ${p.name} fragrance bottle" loading="lazy">${p.prices ? '<img class="size-preview" src="Graphics/FragranceSizes.webp" alt="Sample sizes: 2ml, 5ml, 10ml, 15ml" loading="lazy">' : ''}${p.label ? `<span class="tag">${p.label}</span>` : ''}</button><div class="product-info"><div><p class="product-brand">${p.brand}</p><h3 class="product-name">${p.name}</h3></div><span class="product-price">${p.prices ? `From ${money(p.prices[2])}` : 'Coming soon'}</span></div><button class="quick-add" data-open="${p.id}">${p.prices ? 'Choose a size' : 'View fragrance'}</button></article>`).join('');
   $('#emptyState').hidden = visible.length !== 0;
   if (motionObserver) observeReveal(grid.querySelectorAll('.product-card'), 'product');
 }
@@ -109,24 +111,33 @@ function renderCart() {
   }
   previousBagCount = count;
   $('#subtotal').textContent = money(cart.reduce((sum, item) => { const p = products.find(p => p.id === item.id); return sum + (p?.prices?.[item.size] || 0) * item.quantity; }, 0));
-  $('#drawerItems').innerHTML = cart.length ? cart.map((item, index) => { const p = products.find(p => p.id === item.id); return p?.prices?.[item.size] ? `<div class="bag-item"><img src="${image(p)}" alt=""><div class="bag-item-info"><strong>${p.brand} ${p.name}</strong><p>${item.size}ml · ${money(p.prices[item.size])} each</p><div class="bag-item-actions"><div class="quantity-control" role="group" aria-label="Quantity for ${p.brand} ${p.name}, ${item.size}ml"><button type="button" data-quantity="-1" data-index="${index}" aria-label="Decrease quantity" ${item.quantity === 1 ? 'disabled' : ''}>−</button><output aria-live="polite">${item.quantity}</output><button type="button" data-quantity="1" data-index="${index}" aria-label="Increase quantity" ${item.quantity === 99 ? 'disabled' : ''}>+</button></div><button class="remove-item" type="button" data-remove="${index}" aria-label="Remove ${p.name}, ${item.size}ml from bag">Remove</button></div></div><span class="bag-line-price">${money(p.prices[item.size] * item.quantity)}</span></div>` : ''; }).join('') : '<p class="drawer-empty">Your bag is empty.<br><a href="#shop" id="browseFromBag">Browse fragrances</a></p>';
+  $('#drawerItems').innerHTML = cart.length ? cart.map((item, index) => { const p = products.find(p => p.id === item.id); return p?.prices?.[item.size] ? `<div class="bag-item" style="--row:${index}"><img src="${image(p)}" alt=""><div class="bag-item-info"><strong>${p.brand} ${p.name}</strong><p>${item.size}ml · ${money(p.prices[item.size])} each</p><div class="bag-item-actions"><div class="quantity-control" role="group" aria-label="Quantity for ${p.brand} ${p.name}, ${item.size}ml"><button type="button" data-quantity="-1" data-index="${index}" aria-label="Decrease quantity" ${item.quantity === 1 ? 'disabled' : ''}>−</button><output aria-live="polite">${item.quantity}</output><button type="button" data-quantity="1" data-index="${index}" aria-label="Increase quantity" ${item.quantity === 99 ? 'disabled' : ''}>+</button></div><button class="remove-item" type="button" data-remove="${index}" aria-label="Remove ${p.name}, ${item.size}ml from bag">Remove</button></div></div><span class="bag-line-price">${money(p.prices[item.size] * item.quantity)}</span></div>` : ''; }).join('') : '<p class="drawer-empty">Your bag is empty.<br><a href="#shop" id="browseFromBag">Browse fragrances</a></p>';
 }
 function openDrawer() { $('#overlay').hidden = false; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#closeDrawer').focus(); document.body.style.overflow = 'hidden'; }
 function closeDrawer() { $('#overlay').hidden = true; $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; $('#bagToggle').focus(); }
 function openProduct(id) {
   const p = products.find(p => p.id === id); if (!p) return;
-  $('#dialogContent').innerHTML = `<div class="dialog-grid"><img id="dialogBottle" src="${image(p)}" alt="${p.brand} ${p.name} fragrance bottle"><div class="dialog-details"><span class="eyebrow">${p.brand.toUpperCase()}</span><h2>${p.name}</h2><p>${p.description}</p><p class="notes">${p.notes}</p><span class="size-label">${p.prices ? 'CHOOSE YOUR SIZE' : 'ALL SIZES'}</span><div class="sizes" role="group" aria-label="Sample size">${[2,5,10,15].map((size,i) => `<button class="size-option ${i===0?'active':''}" data-size="${size}" aria-pressed="${i===0}" ${p.prices ? '' : 'disabled'}>${size}ml</button>`).join('')}</div><span class="dialog-price" id="dialogPrice">${p.prices ? money(p.prices[2]) : 'Coming soon'}</span>${p.prices ? '<button class="dark-link" id="addToBag">Add to bag <span aria-hidden="true">↗</span></button>' : ''}<small>${p.prices ? 'Your fragrance is supplied in the sample atomiser shown.' : 'Samples will be supplied in separate atomisers; the retail bottle pictured is for identification.'}</small></div></div>`;
+  $('#dialogContent').innerHTML = `<div class="dialog-grid"><img id="dialogBottle" src="${image(p)}" alt="${p.brand} ${p.name} fragrance bottle"><div class="dialog-details"><span class="eyebrow">${p.brand.toUpperCase()}</span><h2>${p.name}</h2><p>${p.description}</p><p class="notes">${p.notes}</p><span class="size-label">${p.prices ? 'CHOOSE YOUR SIZE' : 'ALL SIZES'}</span><div class="sizes" role="group" aria-label="Sample size"><span class="size-indicator" aria-hidden="true"></span>${[2,5,10,15].map((size,i) => `<button class="size-option ${i===0?'active':''}" data-size="${size}" aria-pressed="${i===0}" ${p.prices ? '' : 'disabled'}>${size}ml</button>`).join('')}</div><span class="dialog-price" id="dialogPrice">${p.prices ? money(p.prices[2]) : 'Coming soon'}</span>${p.prices ? '<button class="dark-link" id="addToBag">Add to bag <span aria-hidden="true">↗</span></button>' : ''}<small>${p.prices ? 'Your fragrance is supplied in the sample atomiser shown.' : 'Samples will be supplied in separate atomisers; the retail bottle pictured is for identification.'}</small></div></div>`;
   $('#productDialog').showModal(); $('#productDialog').dataset.product = id;
+  requestAnimationFrame(() => { $('#productDialog').classList.add('settled'); updateSizeIndicator(); });
   if (p.prices) showSampleImage(2);
 }
 $('#productGrid').addEventListener('click', e => { const button = e.target.closest('[data-open]'); if (button) openProduct(button.dataset.open); });
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter; document.querySelectorAll('.filter').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', b === button); }); renderProducts(); }));
 $('#searchInput').addEventListener('input', renderProducts);
 $('#searchToggle').addEventListener('click', () => { $('#shop').scrollIntoView({ behavior: 'smooth' }); $('#searchInput').focus({ preventScroll: true }); });
+function updateSizeIndicator() {
+  const active = $('#productDialog').querySelector('.size-option.active');
+  const indicator = $('#productDialog').querySelector('.size-indicator');
+  if (!active || !indicator) return;
+  indicator.style.width = `${active.offsetWidth}px`;
+  indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+$('#productDialog').addEventListener('close', () => $('#productDialog').classList.remove('settled'));
 $('#productDialog').addEventListener('click', e => {
   if (e.target === $('#productDialog')) $('#productDialog').close();
-  const button = e.target.closest('[data-size]'); if (button && !button.disabled) { document.querySelectorAll('.size-option').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', b === button); }); $('#dialogPrice').textContent = money(products.find(p => p.id === $('#productDialog').dataset.product).prices[button.dataset.size]); showSampleImage(button.dataset.size); }
-  if (e.target.closest('#addToBag')) { const id = $('#productDialog').dataset.product; const size = Number($('.size-option.active').dataset.size); const p = products.find(p => p.id === id); if (!p?.prices?.[size]) return; const existing = cart.find(item => item.id === id && item.size === size); if (existing) existing.quantity = Math.min(existing.quantity + 1, 99); else cart.push({ id, size, quantity: 1 }); saveCart(); $('#productDialog').close(); openDrawer(); }
+  const button = e.target.closest('[data-size]'); if (button && !button.disabled) { document.querySelectorAll('.size-option').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', b === button); }); const price = $('#dialogPrice'); price.classList.remove('price-change'); void price.offsetWidth; price.textContent = money(products.find(p => p.id === $('#productDialog').dataset.product).prices[button.dataset.size]); price.classList.add('price-change'); updateSizeIndicator(); showSampleImage(button.dataset.size); }
+  if (e.target.closest('#addToBag')) { const addButton = $('#addToBag'); if (addButton.disabled) return; const id = $('#productDialog').dataset.product; const size = Number($('.size-option.active').dataset.size); const p = products.find(p => p.id === id); if (!p?.prices?.[size]) return; const existing = cart.find(item => item.id === id && item.size === size); if (existing) existing.quantity = Math.min(existing.quantity + 1, 99); else cart.push({ id, size, quantity: 1 }); saveCart(); addButton.disabled = true; addButton.innerHTML = 'Added to bag <span aria-hidden="true">✓</span>'; addButton.classList.add('added'); setTimeout(() => { $('#productDialog').close(); openDrawer(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 430); }
 });
 $('#closeDialog').addEventListener('click', () => $('#productDialog').close());
 $('#bagToggle').addEventListener('click', openDrawer); $('#closeDrawer').addEventListener('click', closeDrawer); $('#overlay').addEventListener('click', closeDrawer);
@@ -150,5 +161,20 @@ $('#drawerItems').addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#drawer').classList.contains('open')) closeDrawer(); });
 $('#year').textContent = new Date().getFullYear();
 const topBar = $('.site-top');
-window.addEventListener('scroll', () => topBar.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
+let scrollQueued = false;
+window.addEventListener('scroll', () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => { topBar.classList.toggle('scrolled', window.scrollY > 70); scrollQueued = false; });
+}, { passive: true });
+const heroVisual = $('.hero-visual');
+if (heroVisual && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  heroVisual.addEventListener('pointermove', e => {
+    const rect = heroVisual.getBoundingClientRect();
+    heroVisual.style.setProperty('--pointer-x', `${((e.clientX - rect.left) / rect.width - .5) * 18}px`);
+    heroVisual.style.setProperty('--pointer-y', `${((e.clientY - rect.top) / rect.height - .5) * 18}px`);
+  });
+  heroVisual.addEventListener('pointerleave', () => { heroVisual.style.setProperty('--pointer-x', '0px'); heroVisual.style.setProperty('--pointer-y', '0px'); });
+}
+window.addEventListener('resize', () => { if ($('#productDialog').open) updateSizeIndicator(); });
 renderProducts(); renderCart(); setupMotion();
