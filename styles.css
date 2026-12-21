@@ -314,3 +314,12 @@ body.product-open .hero-visual::before,body.product-open .hero-frame img{animati
 .size-indicator{width:calc((100% - 24px)/4);border-radius:10px;background:#304d38;box-shadow:0 8px 18px #28463135,inset 0 1px #ffffff38;transform:translateX(calc(var(--size-index,0) * (100% + 8px)));transition:transform .58s cubic-bezier(.19,1.38,.32,1),box-shadow .35s ease}
 @media(max-width:390px){.sizes{gap:5px}.size-indicator{width:calc((100% - 15px)/4);transform:translateX(calc(var(--size-index,0) * (100% + 5px)))}.size-option{height:52px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.size-option.active{animation:none}.size-option,.size-indicator{transition:none}}
+
+/* The fragrance still life anchors the editorial and returns as a darker crop. */
+.editorial-image{background:#e9e8df}
+.editorial-image img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.discovery-statement{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:16px;padding:clamp(32px,4vw,64px);background:linear-gradient(115deg,#142218d9,#17241ac4 55%,#1422188c),url('Graphics/FragrancesBackground.webp') center 52%/cover no-repeat;box-shadow:0 15px 40px #10221720}
+.discovery-statement strong,.discovery-statement p{position:relative;z-index:1;color:#fff}
+.discovery-statement strong span{color:#e4bf88}
+.discovery-statement p{color:#f1ede3}
+@media(max-width:700px){.editorial-image img{object-position:48% 50%}.discovery-statement{background-position:center,58% 50%;min-height:235px;padding:28px}.discovery-statement strong{white-space:normal}}
