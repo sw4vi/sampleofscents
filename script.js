@@ -18,7 +18,7 @@ if (document.documentElement.classList.contains('intro-pending')) {
   };
   intro.hidden = false;
   skip.addEventListener('click', finishIntro);
-  logo.addEventListener('load', () => { if (!finished) { clearTimeout(loadTimer); endTimer = setTimeout(finishIntro, 2000); } }, { once: true });
+  logo.addEventListener('load', () => { if (!finished) { clearTimeout(loadTimer); endTimer = setTimeout(finishIntro, 2500); } }, { once: true });
   logo.addEventListener('error', finishIntro, { once: true });
   loadTimer = setTimeout(finishIntro, 10000);
   logo.src = 'Graphics/LogoWhiteAnimated.webp';
