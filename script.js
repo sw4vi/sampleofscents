@@ -96,9 +96,18 @@ function setupMotion() {
   observeReveal(grid.querySelectorAll('.product-card'), 'product');
 }
 function saveCart() { localStorage.setItem(cartKey, JSON.stringify(cart)); renderCart(); }
+let previousBagCount = null;
 function renderCart() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   $('#bagCount').textContent = count; $('#drawerCount').textContent = `(${count})`;
+  if (previousBagCount !== null && count !== previousBagCount && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const badge = $('#bagCount');
+    badge.classList.remove('bump');
+    void badge.offsetWidth;
+    badge.classList.add('bump');
+    setTimeout(() => badge.classList.remove('bump'), 320);
+  }
+  previousBagCount = count;
   $('#subtotal').textContent = money(cart.reduce((sum, item) => { const p = products.find(p => p.id === item.id); return sum + (p?.prices?.[item.size] || 0) * item.quantity; }, 0));
   $('#drawerItems').innerHTML = cart.length ? cart.map((item, index) => { const p = products.find(p => p.id === item.id); return p?.prices?.[item.size] ? `<div class="bag-item"><img src="${image(p)}" alt=""><div class="bag-item-info"><strong>${p.brand} ${p.name}</strong><p>${item.size}ml · ${money(p.prices[item.size])} each</p><div class="bag-item-actions"><div class="quantity-control" role="group" aria-label="Quantity for ${p.brand} ${p.name}, ${item.size}ml"><button type="button" data-quantity="-1" data-index="${index}" aria-label="Decrease quantity" ${item.quantity === 1 ? 'disabled' : ''}>−</button><output aria-live="polite">${item.quantity}</output><button type="button" data-quantity="1" data-index="${index}" aria-label="Increase quantity" ${item.quantity === 99 ? 'disabled' : ''}>+</button></div><button class="remove-item" type="button" data-remove="${index}" aria-label="Remove ${p.name}, ${item.size}ml from bag">Remove</button></div></div><span class="bag-line-price">${money(p.prices[item.size] * item.quantity)}</span></div>` : ''; }).join('') : '<p class="drawer-empty">Your bag is empty.<br><a href="#shop" id="browseFromBag">Browse fragrances</a></p>';
 }

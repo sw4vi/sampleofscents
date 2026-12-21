@@ -172,3 +172,34 @@ html.intro-pending,html.intro-pending body{overflow:hidden}
 .discovery-statement strong span{font:inherit;color:#a7c3ab;font-weight:400;padding:0 .13em}
 .discovery-statement p{font-size:15px;letter-spacing:.02em;color:#cad8cb;margin:20px 0 0}
 @media(max-width:700px){.drawer-header,.drawer-items,.drawer-footer{padding-left:20px;padding-right:20px}.bag-item{grid-template-columns:62px minmax(0,1fr);gap:12px}.bag-item img{width:62px;height:80px}.bag-line-price{grid-column:2;grid-row:2}.discovery-statement{min-height:180px}.discovery-statement strong{font-size:clamp(24px,6vw,38px)}}
+
+/* Brand rhythm and tactile controls. */
+.site-top .announcement{background:#20372d;height:44px}
+.announcement-track{animation-duration:62s}
+.announcement-set span{font-size:12px;font-weight:600;letter-spacing:.075em;padding-inline:clamp(42px,5vw,78px)}
+.announcement-set span b{font-weight:800;color:#d7bb83}
+.announcement-set span:nth-child(2) b{color:#a8c5b0}
+.announcement-set span:nth-child(3) b{color:#d5bfa7}
+.announcement-set span:nth-child(4) b{color:#b6cad7}
+.announcement-set span::after{content:"/";left:clamp(42px,5vw,78px);font-size:14px;color:#829b8b;font-weight:400}
+.site-top .announcement::after{height:2px;opacity:.6;animation-duration:5s}
+.desktop-nav a,.footer a,.quick-add,.text-link{transition:color .24s ease,border-color .24s ease,transform .24s ease}
+.desktop-nav a:hover,.footer a:hover{color:#a16e3e}
+.desktop-nav a:active,.text-link:active,.quick-add:active{transform:translateY(2px)}
+.hero .dark-link,.dialog-details .dark-link,.account-return{border-radius:9px;transition:background .28s ease,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+.hero .dark-link:hover,.dialog-details .dark-link:hover,.account-return:hover{background:#3b5b42;transform:translateY(-3px);box-shadow:0 9px 19px #23392b26}
+.hero .dark-link:active,.dialog-details .dark-link:active,.account-return:active{transform:translateY(1px) scale(.985);box-shadow:none}
+.filter,.size-option,.bag-button,.icon-button,.quantity-control button,.close-button{transition:background .2s ease,color .2s ease,transform .18s ease,border-color .2s ease}
+.filter:active,.size-option:active,.bag-button:active,.icon-button:active,.quantity-control button:active:not(:disabled),.close-button:active{transform:scale(.93)}
+.filter:hover:not(.active),.size-option:hover:not(.active):not(:disabled){border-color:#758f7b;background:#edf1eb;color:#253b2d}
+.bag-button:hover,.icon-button:hover{color:#a16e3e}
+.bag-button span{transition:background .25s ease,transform .28s cubic-bezier(.2,1.5,.4,1)}
+.bag-button span.bump{background:#d7bb83;transform:scale(1.3)}
+.product-card .product-name{transition:color .25s ease}
+.product-card:hover .product-name{color:#697f68}
+.product-image{border-radius:12px;transition:box-shadow .3s ease}
+.product-image:hover{box-shadow:0 10px 25px #253e3020}
+.drawer.open{box-shadow:-25px 0 55px #11231a35}
+.quantity-control button:hover:not(:disabled){color:#a16e3e}
+@media(max-width:700px){.site-top .announcement{height:38px}.announcement-set span{font-size:10px;padding-inline:38px}.announcement-set span::after{left:38px}}
+@media(prefers-reduced-motion:reduce){.announcement-track,.site-top .announcement::after{animation:none}.hero .dark-link,.dialog-details .dark-link,.account-return,.filter,.size-option,.bag-button,.icon-button,.quantity-control button,.close-button,.product-image{transition:none}}
