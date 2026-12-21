@@ -50,9 +50,7 @@ function showSampleImage(size) {
   if (!source || !target) return;
   const reveal = () => {
     if (request !== sampleRequest || !$('#productDialog').open) return;
-    target.classList.remove('image-arrived');
     target.src = source.src;
-    requestAnimationFrame(() => requestAnimationFrame(() => target.classList.add('image-arrived')));
     target.alt = `${size}ml Sample of Scents atomiser`;
   };
   if (source.complete && source.naturalWidth) reveal();
@@ -112,6 +110,42 @@ function renderCart() {
   previousBagCount = count;
   $('#subtotal').textContent = money(cart.reduce((sum, item) => { const p = products.find(p => p.id === item.id); return sum + (p?.prices?.[item.size] || 0) * item.quantity; }, 0));
   $('#drawerItems').innerHTML = cart.length ? cart.map((item, index) => { const p = products.find(p => p.id === item.id); return p?.prices?.[item.size] ? `<div class="bag-item" style="--row:${index}"><img src="${image(p)}" alt=""><div class="bag-item-info"><strong>${p.brand} ${p.name}</strong><p>${item.size}ml · ${money(p.prices[item.size])} each</p><div class="bag-item-actions"><div class="quantity-control" role="group" aria-label="Quantity for ${p.brand} ${p.name}, ${item.size}ml"><button type="button" data-quantity="-1" data-index="${index}" aria-label="Decrease quantity" ${item.quantity === 1 ? 'disabled' : ''}>−</button><output aria-live="polite">${item.quantity}</output><button type="button" data-quantity="1" data-index="${index}" aria-label="Increase quantity" ${item.quantity === 99 ? 'disabled' : ''}>+</button></div><button class="remove-item" type="button" data-remove="${index}" aria-label="Remove ${p.name}, ${item.size}ml from bag">Remove</button></div></div><span class="bag-line-price">${money(p.prices[item.size] * item.quantity)}</span></div>` : ''; }).join('') : '<p class="drawer-empty">Your bag is empty.<br><a href="#shop" id="browseFromBag">Browse fragrances</a></p>';
+  $('#trashZone').hidden = cart.length === 0;
+}
+let removingItem = false;
+async function removeFromBag(index, row) {
+  if (removingItem || !cart[index]) return;
+  removingItem = true;
+  const bin = $('#trashZone');
+  if (row && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const start = row.getBoundingClientRect();
+    const target = bin.getBoundingClientRect();
+    const ghost = row.cloneNode(true);
+    ghost.className = 'cart-paper';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.cssText = `position:fixed;left:${start.left}px;top:${start.top}px;width:${start.width}px;height:${start.height}px;z-index:100;pointer-events:none`;
+    document.body.append(ghost);
+    row.classList.add('being-removed');
+    bin.classList.add('receiving');
+    const dx = target.left + target.width / 2 - (start.left + start.width / 2);
+    const dy = target.top + target.height / 2 - (start.top + start.height / 2);
+    try {
+      await ghost.animate([
+        { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1, borderRadius: '6px' },
+        { transform: `translate(${dx * .38}px,${dy * .18 - 24}px) rotate(-14deg) scale(.48,.62)`, opacity: 1, borderRadius: '28%' , offset: .46 },
+        { transform: `translate(${dx * .85}px,${dy * .65 - 32}px) rotate(46deg) scale(.22,.27)`, opacity: 1, borderRadius: '42%', offset: .75 },
+        { transform: `translate(${dx}px,${dy}px) rotate(100deg) scale(.04)`, opacity: 0, borderRadius: '50%' }
+      ], { duration: 820, easing: 'cubic-bezier(.25,.7,.25,1)', fill: 'forwards' }).finished;
+    } catch { /* The bag may close while the item is in flight. */ }
+    ghost.remove();
+    bin.classList.remove('receiving');
+    bin.classList.add('caught');
+    setTimeout(() => bin.classList.remove('caught'), 420);
+  }
+  cart.splice(index, 1);
+  saveCart();
+  $('#closeDrawer').focus();
+  removingItem = false;
 }
 function openDrawer() { $('#overlay').hidden = false; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#closeDrawer').focus(); document.body.style.overflow = 'hidden'; }
 function closeDrawer() { $('#overlay').hidden = true; $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; $('#bagToggle').focus(); }
@@ -156,7 +190,7 @@ $('#drawerItems').addEventListener('click', e => {
     return;
   }
   const remove = e.target.closest('[data-remove]');
-  if (remove) { cart.splice(Number(remove.dataset.remove), 1); saveCart(); $('#closeDrawer').focus(); }
+  if (remove) removeFromBag(Number(remove.dataset.remove), remove.closest('.bag-item'));
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#drawer').classList.contains('open')) closeDrawer(); });
 $('#year').textContent = new Date().getFullYear();
