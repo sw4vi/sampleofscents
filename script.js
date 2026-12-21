@@ -152,8 +152,8 @@ function closeDrawer() { $('#overlay').hidden = true; $('#drawer').classList.rem
 function openProduct(id) {
   const p = products.find(p => p.id === id); if (!p) return;
   $('#dialogContent').innerHTML = `<div class="dialog-grid"><img id="dialogBottle" src="${image(p)}" alt="${p.brand} ${p.name} fragrance bottle"><div class="dialog-details"><span class="eyebrow">${p.brand.toUpperCase()}</span><h2>${p.name}</h2><p>${p.description}</p><p class="notes">${p.notes}</p><span class="size-label">${p.prices ? 'CHOOSE YOUR SIZE' : 'ALL SIZES'}</span><div class="sizes" role="group" aria-label="Sample size"><span class="size-indicator" aria-hidden="true"></span>${[2,5,10,15].map((size,i) => `<button class="size-option ${i===0?'active':''}" data-size="${size}" aria-pressed="${i===0}" ${p.prices ? '' : 'disabled'}>${size}ml</button>`).join('')}</div><span class="dialog-price" id="dialogPrice">${p.prices ? money(p.prices[2]) : 'Coming soon'}</span>${p.prices ? '<button class="dark-link" id="addToBag">Add to bag <span aria-hidden="true">↗</span></button>' : ''}<small>${p.prices ? 'Your fragrance is supplied in the sample atomiser shown.' : 'Samples will be supplied in separate atomisers; the retail bottle pictured is for identification.'}</small></div></div>`;
+  document.body.classList.add('product-open');
   $('#productDialog').showModal(); $('#productDialog').dataset.product = id;
-  requestAnimationFrame(() => { $('#productDialog').classList.add('settled'); updateSizeIndicator(); });
   if (p.prices) showSampleImage(2);
 }
 $('#productGrid').addEventListener('click', e => { const button = e.target.closest('[data-open]'); if (button) openProduct(button.dataset.open); });
@@ -162,15 +162,13 @@ $('#searchInput').addEventListener('input', renderProducts);
 $('#searchToggle').addEventListener('click', () => { $('#shop').scrollIntoView({ behavior: 'smooth' }); $('#searchInput').focus({ preventScroll: true }); });
 function updateSizeIndicator() {
   const active = $('#productDialog').querySelector('.size-option.active');
-  const indicator = $('#productDialog').querySelector('.size-indicator');
-  if (!active || !indicator) return;
-  indicator.style.width = `${active.offsetWidth}px`;
-  indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+  if (!active) return;
+  $('#productDialog').style.setProperty('--size-index', [...active.parentElement.querySelectorAll('.size-option')].indexOf(active));
 }
-$('#productDialog').addEventListener('close', () => $('#productDialog').classList.remove('settled'));
+$('#productDialog').addEventListener('close', () => document.body.classList.remove('product-open'));
 $('#productDialog').addEventListener('click', e => {
   if (e.target === $('#productDialog')) $('#productDialog').close();
-  const button = e.target.closest('[data-size]'); if (button && !button.disabled) { document.querySelectorAll('.size-option').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', b === button); }); const price = $('#dialogPrice'); price.classList.remove('price-change'); void price.offsetWidth; price.textContent = money(products.find(p => p.id === $('#productDialog').dataset.product).prices[button.dataset.size]); price.classList.add('price-change'); updateSizeIndicator(); showSampleImage(button.dataset.size); }
+  const button = e.target.closest('[data-size]'); if (button && !button.disabled) { document.querySelectorAll('.size-option').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', b === button); }); $('#dialogPrice').textContent = money(products.find(p => p.id === $('#productDialog').dataset.product).prices[button.dataset.size]); updateSizeIndicator(); showSampleImage(button.dataset.size); }
   if (e.target.closest('#addToBag')) { const addButton = $('#addToBag'); if (addButton.disabled) return; const id = $('#productDialog').dataset.product; const size = Number($('.size-option.active').dataset.size); const p = products.find(p => p.id === id); if (!p?.prices?.[size]) return; const existing = cart.find(item => item.id === id && item.size === size); if (existing) existing.quantity = Math.min(existing.quantity + 1, 99); else cart.push({ id, size, quantity: 1 }); saveCart(); addButton.disabled = true; addButton.innerHTML = 'Added to bag <span aria-hidden="true">✓</span>'; addButton.classList.add('added'); setTimeout(() => { $('#productDialog').close(); openDrawer(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 430); }
 });
 $('#closeDialog').addEventListener('click', () => $('#productDialog').close());
@@ -210,5 +208,4 @@ if (heroVisual && matchMedia('(hover: hover) and (prefers-reduced-motion: no-pre
   });
   heroVisual.addEventListener('pointerleave', () => { heroVisual.style.setProperty('--pointer-x', '0px'); heroVisual.style.setProperty('--pointer-y', '0px'); });
 }
-window.addEventListener('resize', () => { if ($('#productDialog').open) updateSizeIndicator(); });
 renderProducts(); renderCart(); setupMotion();
