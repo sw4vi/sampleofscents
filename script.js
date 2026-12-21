@@ -122,38 +122,38 @@ async function removeFromBag(index, row) {
   const animate = row && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start = animate ? row.getBoundingClientRect() : null;
   const target = animate ? bin.getBoundingClientRect() : null;
-  const picture = animate ? row.querySelector('img')?.getAttribute('src') : null;
-  // Update the actual bag immediately. Only a small image tile travels to the bin.
-  cart.splice(index, 1);
-  saveCart();
-  if (animate && picture) {
-    bin.hidden = false;
-    const ghost = document.createElement('div');
+  const ghost = animate ? row.cloneNode(true) : null;
+  if (ghost) {
     ghost.className = 'cart-paper';
     ghost.setAttribute('aria-hidden', 'true');
-    ghost.style.cssText = `position:fixed;left:${start.left}px;top:${start.top}px;width:64px;height:68px;z-index:100;pointer-events:none`;
-    const image = document.createElement('img');
-    image.src = picture;
-    image.alt = '';
-    ghost.append(image);
+    ghost.querySelectorAll('button, output').forEach(control => control.remove());
+    ghost.style.cssText = `position:fixed;left:${start.left}px;top:${start.top}px;width:${start.width}px;height:${start.height}px;z-index:100;pointer-events:none`;
+  }
+  // The real row and totals disappear immediately; the flying paper is separate.
+  cart.splice(index, 1);
+  saveCart();
+  if (ghost) {
+    bin.hidden = false;
     document.body.append(ghost);
     bin.classList.add('receiving');
-    const dx = target.left + target.width / 2 - (start.left + 32);
-    const dy = target.top + target.height / 2 - (start.top + 34);
+    const dx = target.left + target.width / 2 - (start.left + start.width / 2);
+    const dy = target.top + target.height / 2 - (start.top + start.height / 2);
     try {
       await ghost.animate([
-        { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
-        { transform: `translate(${dx * .38}px,${dy * .18 - 24}px) rotate(-14deg) scale(.62)`, opacity: 1, offset: .46 },
-        { transform: `translate(${dx * .85}px,${dy * .65 - 32}px) rotate(46deg) scale(.3)`, opacity: 1, offset: .75 },
-        { transform: `translate(${dx}px,${dy}px) rotate(100deg) scale(.04)`, opacity: 0 }
-      ], { duration: 720, easing: 'cubic-bezier(.25,.7,.25,1)', fill: 'forwards' }).finished;
-    } catch { /* The bag may close during the animation. */ }
+        { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1, borderRadius: '8px' },
+        { transform: 'translate(0,-10px) rotate(-5deg) scale(.82,.87)', opacity: 1, borderRadius: '22%', offset: .18 },
+        { transform: `translate(${dx * .38}px,${dy * .12 - 58}px) rotate(-20deg) scale(.54,.63)`, opacity: 1, borderRadius: '34%', offset: .43 },
+        { transform: `translate(${dx * .82}px,${dy * .53 - 70}px) rotate(36deg) scale(.27,.33)`, opacity: 1, borderRadius: '43%', offset: .7 },
+        { transform: `translate(${dx}px,${dy}px) rotate(105deg) scale(.06)`, opacity: 0, borderRadius: '50%' }
+      ], { duration: 1050, easing: 'cubic-bezier(.25,.65,.2,1)', fill: 'forwards' }).finished;
+    } catch { /* The drawer may close while the item is in flight. */ }
     ghost.remove();
     bin.classList.remove('receiving');
-    if (cart.length) {
-      bin.classList.add('caught');
-      setTimeout(() => bin.classList.remove('caught'), 420);
-    } else bin.hidden = true;
+    bin.classList.add('caught');
+    setTimeout(() => {
+      bin.classList.remove('caught');
+      if (!cart.length) bin.hidden = true;
+    }, 500);
   }
   removingItem = false;
 }
