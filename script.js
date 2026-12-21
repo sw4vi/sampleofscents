@@ -48,7 +48,7 @@ function setupMotion() {
   observeReveal(document.querySelectorAll('.hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > p, .hero-copy > .dark-link, .hero-caption'), 'rise');
   observeReveal(document.querySelectorAll('.hero-visual, .editorial-image'), 'image');
   observeReveal(document.querySelectorAll('.section-heading, .shop-tools, .editorial-copy > *, .discovery-copy > *, .footer > div'), 'rise');
-  observeReveal(document.querySelectorAll('.discovery-photo'), 'image');
+  observeReveal(document.querySelectorAll('.discovery-statement'), 'image');
   observeReveal(grid.querySelectorAll('.product-card'), 'product');
 }
 function saveCart() { localStorage.setItem(cartKey, JSON.stringify(cart)); renderCart(); }
