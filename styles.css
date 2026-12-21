@@ -148,3 +148,26 @@ html.intro-pending,html.intro-pending body{overflow:hidden}
 @keyframes barber-pole{to{background-position:84px 0}}
 @media(max-width:700px){.site-top .announcement{height:36px;padding:0}.announcement-set span{font-size:10px;letter-spacing:.11em;padding:0 34px}.announcement-set span::after{left:34px}}
 @media(prefers-reduced-motion:reduce){.announcement-track,.site-top .announcement::after{animation:none}.announcement-track{transform:none}}
+
+/* Bag controls and a quieter editorial close. */
+.drawer{width:min(490px,100%)}
+.drawer-header{padding:28px 32px}
+.drawer-items{padding:10px 32px 32px}
+.bag-item{grid-template-columns:82px minmax(0,1fr) auto;gap:17px;align-items:start;margin:0;padding:24px 0;border-bottom:1px solid var(--line)}
+.bag-item img{width:82px;height:100px;object-fit:contain;background:#fff;border-radius:8px}
+.bag-item-info{min-width:0}.bag-item-info strong{display:block;font-size:14px;line-height:1.4}.bag-item-info p{font-size:12px;margin:6px 0 15px}
+.bag-line-price{font-size:14px;font-weight:700;white-space:nowrap}
+.bag-item-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.quantity-control{display:inline-flex;align-items:center;border:1px solid #b9c6b8;border-radius:7px;overflow:hidden;background:#fff}
+.bag-item .quantity-control button{width:32px;height:32px;padding:0;border:0;text-decoration:none;color:var(--ink);font-size:19px;line-height:1}
+.bag-item .quantity-control button:hover:not(:disabled){background:#edf2ec}
+.bag-item .quantity-control button:disabled{opacity:.35;cursor:not-allowed}
+.quantity-control output{min-width:24px;text-align:center;font-size:13px;font-weight:700}
+.bag-item .remove-item{font-size:12px;text-underline-offset:3px}
+.drawer-empty{font-size:16px;padding:35px 0}.drawer-empty a{display:inline-block;margin-top:18px;border-bottom:1px solid currentColor;font-weight:700;color:var(--ink)}
+.drawer-footer{padding:26px 32px}.drawer-footer p{font-size:12px}
+.discovery-statement{border:0;border-top:1px solid #94a899;border-bottom:1px solid #94a899;border-radius:0;background:none;min-height:260px;padding:45px 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.discovery-statement strong{font:600 clamp(25px,2.6vw,42px)/1.25 Manrope,Arial,sans-serif;letter-spacing:-.07em;white-space:nowrap}
+.discovery-statement strong span{font:inherit;color:#a7c3ab;font-weight:400;padding:0 .13em}
+.discovery-statement p{font-size:15px;letter-spacing:.02em;color:#cad8cb;margin:20px 0 0}
+@media(max-width:700px){.drawer-header,.drawer-items,.drawer-footer{padding-left:20px;padding-right:20px}.bag-item{grid-template-columns:62px minmax(0,1fr);gap:12px}.bag-item img{width:62px;height:80px}.bag-line-price{grid-column:2;grid-row:2}.discovery-statement{min-height:180px}.discovery-statement strong{font-size:clamp(24px,6vw,38px)}}
