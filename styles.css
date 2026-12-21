@@ -323,3 +323,21 @@ body.product-open .hero-visual::before,body.product-open .hero-frame img{animati
 .discovery-statement strong span{color:#e4bf88}
 .discovery-statement p{color:#f1ede3}
 @media(max-width:700px){.editorial-image img{object-position:48% 50%}.discovery-statement{background-position:center,58% 50%;min-height:235px;padding:28px}.discovery-statement strong{white-space:normal}}
+
+
+/* Charcoal contrast: dark editorial panel, restrained controls and near-black footer. */
+:root{--ink:#191d1a;--muted:#5c625d}
+.site-top .announcement{background:#151a17}
+.editorial-copy{background:#202622;color:#f8f7f2}
+.editorial-copy h2{color:#f8f7f2}
+.editorial-copy p{color:#c6cdc6}
+.editorial-copy .text-link{color:#f4f5ef;border-color:#9ca99d}
+.editorial-copy .text-link:hover{color:#e5c89b}
+.footer{background:#111614}
+.discovery{background:#202a24}
+.hero .dark-link,.dialog-details .dark-link{background:#202722}
+.filter.active,.size-indicator{background:#28332b}
+.product-image{background:#f1f2f0}
+.product-image .tag{background:#252d27;color:#fff}
+.bag-button span{background:#d9dfd8}
+@media(max-width:700px){.editorial-copy{padding-top:62px;padding-bottom:70px}}
