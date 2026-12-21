@@ -136,3 +136,4 @@ html.intro-pending,html.intro-pending body{overflow:hidden}
 .intro-pending .site-top,.intro-pending main,.intro-pending .footer{opacity:0;transform:translateY(16px)}
 .site-top,main,.footer{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.intro{display:none!important}.site-top,main,.footer{transition:none}}
+#dialogBottle{background:#fff;mix-blend-mode:normal}
