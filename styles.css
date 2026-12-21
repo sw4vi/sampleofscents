@@ -150,7 +150,8 @@ html.intro-pending,html.intro-pending body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.announcement-track,.site-top .announcement::after{animation:none}.announcement-track{transform:none}}
 
 /* Bag controls and a quieter editorial close. */
-.drawer{width:min(490px,100%)}
+.overlay{z-index:80}
+.drawer{width:min(490px,100%);z-index:81}
 .drawer-header{padding:28px 32px}
 .drawer-items{padding:10px 32px 32px}
 .bag-item{grid-template-columns:82px minmax(0,1fr) auto;gap:17px;align-items:start;margin:0;padding:24px 0;border-bottom:1px solid var(--line)}
