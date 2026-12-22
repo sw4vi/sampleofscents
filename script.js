@@ -112,7 +112,7 @@ function renderCart() {
   previousBagCount = count;
   $('#subtotal').textContent = money(cart.reduce((sum, item) => { const p = products.find(p => p.id === item.id); return sum + (p?.prices?.[item.size] || 0) * item.quantity; }, 0));
   $('#drawerItems').innerHTML = cart.length ? cart.map((item, index) => { const p = products.find(p => p.id === item.id); return p?.prices?.[item.size] ? `<div class="bag-item" style="--row:${index}"><img src="${image(p)}" alt=""><div class="bag-item-info"><strong>${p.brand} ${p.name}</strong><p>${item.size}ml · ${money(p.prices[item.size])} each</p><div class="bag-item-actions"><div class="quantity-control" role="group" aria-label="Quantity for ${p.brand} ${p.name}, ${item.size}ml"><button type="button" data-quantity="-1" data-index="${index}" aria-label="Decrease quantity" ${item.quantity === 1 ? 'disabled' : ''}>−</button><output aria-live="polite">${item.quantity}</output><button type="button" data-quantity="1" data-index="${index}" aria-label="Increase quantity" ${item.quantity === 99 ? 'disabled' : ''}>+</button></div><button class="remove-item" type="button" data-remove="${index}" aria-label="Remove ${p.name}, ${item.size}ml from bag">Remove</button></div></div><span class="bag-line-price">${money(p.prices[item.size] * item.quantity)}</span></div>` : ''; }).join('') : '<p class="drawer-empty">Your bag is empty.<br><a href="#shop" id="browseFromBag">Browse fragrances</a></p>';
-  $('#trashZone').hidden = cart.length === 0;
+  if (!removingItem) $('#trashZone').hidden = true;
 }
 let removingItem = false;
 async function removeFromBag(index, row) {
@@ -121,6 +121,7 @@ async function removeFromBag(index, row) {
   const bin = $('#trashZone');
   const animate = row && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start = animate ? row.getBoundingClientRect() : null;
+  if (animate) bin.hidden = false;
   const target = animate ? bin.getBoundingClientRect() : null;
   const ghost = animate ? row.cloneNode(true) : null;
   if (ghost) {
@@ -133,18 +134,17 @@ async function removeFromBag(index, row) {
   cart.splice(index, 1);
   saveCart();
   if (ghost) {
-    bin.hidden = false;
     document.body.append(ghost);
     bin.classList.add('receiving');
     const dx = target.left + target.width / 2 - (start.left + start.width / 2);
     const dy = target.top + target.height / 2 - (start.top + start.height / 2);
     try {
       await ghost.animate([
-        { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1, borderRadius: '8px' },
-        { transform: 'translate(0,-10px) rotate(-5deg) scale(.82,.87)', opacity: 1, borderRadius: '22%', offset: .18 },
-        { transform: `translate(${dx * .38}px,${dy * .12 - 58}px) rotate(-20deg) scale(.54,.63)`, opacity: 1, borderRadius: '34%', offset: .43 },
-        { transform: `translate(${dx * .82}px,${dy * .53 - 70}px) rotate(36deg) scale(.27,.33)`, opacity: 1, borderRadius: '43%', offset: .7 },
-        { transform: `translate(${dx}px,${dy}px) rotate(105deg) scale(.06)`, opacity: 0, borderRadius: '50%' }
+        { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
+        { transform: 'translate(0,-8px) rotate(-3deg) scale(.82)', opacity: 1, offset: .2 },
+        { transform: `translate(${dx * .38}px,${dy * .12 - 52}px) rotate(-15deg) scale(.58)`, opacity: 1, offset: .43 },
+        { transform: `translate(${dx * .82}px,${dy * .55 - 55}px) rotate(24deg) scale(.32)`, opacity: 1, offset: .72 },
+        { transform: `translate(${dx}px,${dy}px) rotate(55deg) scale(.1)`, opacity: 0 }
       ], { duration: 1050, easing: 'cubic-bezier(.25,.65,.2,1)', fill: 'forwards' }).finished;
     } catch { /* The drawer may close while the item is in flight. */ }
     ghost.remove();
@@ -152,7 +152,7 @@ async function removeFromBag(index, row) {
     bin.classList.add('caught');
     setTimeout(() => {
       bin.classList.remove('caught');
-      if (!cart.length) bin.hidden = true;
+      bin.hidden = true;
     }, 500);
   }
   removingItem = false;
