@@ -363,3 +363,17 @@ body.product-open .hero-visual::before,body.product-open .hero-frame img{animati
 .dialog-details .size-label{color:#555}
 .quick-add{color:#242424;border-color:#888}
 .product-image .tag{background:#242424;color:#fff}
+
+/* The bin appears for removal only; the product row stays a rectangular card in flight. */
+.trash-zone:not([hidden]){animation:bin-arrive .3s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bin-arrive{from{opacity:0;transform:translateY(16px) scale(.75)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cart-paper{border-radius:9px;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px;padding:10px 14px;background:#faf9f6;border:1px solid #d8d8d3;box-shadow:0 10px 25px #0003}
+.cart-paper img{width:76px;height:100%;max-height:88px;object-fit:contain;background:#fff;border-radius:5px}
+.cart-paper .bag-item-info{min-width:0}
+.cart-paper strong{display:block;font-size:13px;line-height:1.3;color:#222}
+.cart-paper p{font-size:11px;line-height:1.4;color:#626262;margin:6px 0 0}
+.trash-zone{color:#242424;filter:drop-shadow(0 6px 7px #0002)}
+.trash-lid{background:#303030}.trash-lid::before{border-color:#303030}
+.trash-can{background:#e6e6e2;border-color:#303030}.trash-can span{background:#888}
+.trash-zone.caught .trash-can{background:#d2d2cd}
+@media(prefers-reduced-motion:reduce){.trash-zone:not([hidden]){animation:none}}
