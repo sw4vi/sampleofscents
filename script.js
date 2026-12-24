@@ -204,13 +204,6 @@ $('#drawerItems').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#drawer').classList.contains('open')) closeDrawer(); });
 $('#year').textContent = new Date().getFullYear();
-const topBar = $('.site-top');
-let scrollQueued = false;
-window.addEventListener('scroll', () => {
-  if (scrollQueued) return;
-  scrollQueued = true;
-  requestAnimationFrame(() => { topBar.classList.toggle('scrolled', window.scrollY > 70); scrollQueued = false; });
-}, { passive: true });
 const heroVisual = $('.hero-visual');
 if (heroVisual && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   heroVisual.addEventListener('pointermove', e => {
