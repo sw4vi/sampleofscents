@@ -377,3 +377,8 @@ body.product-open .hero-visual::before,body.product-open .hero-frame img{animati
 .trash-can{background:#e6e6e2;border-color:#303030}.trash-can span{background:#888}
 .trash-zone.caught .trash-can{background:#d2d2cd}
 @media(prefers-reduced-motion:reduce){.trash-zone:not([hidden]){animation:none}}
+
+/* Fixed-height sticky header: scrolling never changes page geometry. */
+.site-top{box-shadow:0 2px 12px #00000012;transition:none}
+.site-top .site-header{transition:none;backdrop-filter:none}
+.site-top .wordmark{transition:none;transform:none}
